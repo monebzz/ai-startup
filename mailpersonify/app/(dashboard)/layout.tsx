@@ -42,13 +42,13 @@ function Sidebar() {
         borderRight: '1px solid var(--border-subtle)',
       }}
     >
-      {/* Logo */}
-      <div
-        className="flex items-center gap-2.5 px-6 h-16 flex-shrink-0"
+      <Link
+        href="/"
+        className="flex items-center gap-2.5 px-6 h-16 flex-shrink-0 hover:opacity-90 group transition-opacity"
         style={{ borderBottom: '1px solid var(--border-subtle)' }}
       >
         <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform"
           style={{ background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))' }}
         >
           M
@@ -56,7 +56,7 @@ function Sidebar() {
         <span className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
           Mail<span style={{ color: 'var(--accent-primary)' }}>Personify</span>
         </span>
-      </div>
+      </Link>
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
@@ -70,7 +70,7 @@ function Sidebar() {
               style={
                 active
                   ? {
-                      background: 'rgba(108,99,255,0.12)',
+                      background: 'rgba(255,255,255,0.08)',
                       color: 'var(--accent-primary)',
                       borderLeft: '3px solid var(--accent-primary)',
                     }
@@ -99,7 +99,7 @@ function Sidebar() {
               {item.label === 'Buy Credits' && (
                 <span
                   className="ml-auto text-xs px-1.5 py-0.5 rounded-full font-semibold"
-                  style={{ background: 'rgba(108,99,255,0.15)', color: 'var(--accent-primary)' }}
+                  style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--accent-primary)' }}
                 >
                   <Zap size={10} className="inline" />
                 </span>
@@ -127,7 +127,7 @@ function Sidebar() {
               className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0"
               style={{
                 background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-                color: '#fff',
+                color: '#050505',
               }}
             >
               {firstName[0]?.toUpperCase()}
@@ -180,7 +180,7 @@ function MobileTabBar() {
     <nav
       className="md:hidden fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around h-16 px-2"
       style={{
-        background: 'rgba(17,17,24,0.95)',
+        background: 'rgba(15,15,17,0.95)',
         backdropFilter: 'blur(12px)',
         borderTop: '1px solid var(--border-subtle)',
       }}

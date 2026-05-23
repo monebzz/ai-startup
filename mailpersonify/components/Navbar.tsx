@@ -1,123 +1,151 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useUser } from '@clerk/nextjs'
 import Link from 'next/link'
+import { useClerk, useUser } from '@clerk/nextjs'
+import { useRouter } from 'next/navigation'
+import { Bell } from 'lucide-react'
+import CreditsBadge from './CreditsBadge'
 
-export default function LandingNavbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const { user, isLoaded } = useUser()
+interface NavbarProps {
+  creditsRefreshKey?: number
+  onOpenPricing?: () => void
+  pageTitle?: string
+}
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+function getGreeting(): string {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
+}
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
+export default function Navbar({ creditsRefreshKey, onOpenPricing, pageTitle }: NavbarProps) {
+  const { signOut } = useClerk()
+  const { user } = useUser()
+  const router = useRouter()
 
-  // Map label → section ID
-  const NAV_LINKS: { label: string; id: string }[] = [
-    { label: 'Features',     id: 'features' },
-    { label: 'How It Works', id: 'how-it-works' },
-    { label: 'Pricing',      id: 'pricing' },
-  ]
+  const firstName = user?.firstName || user?.emailAddresses?.[0]?.emailAddress?.split('@')[0] || 'there'
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
-          : 'bg-transparent'
-      }`}
+    <header
+      className="sticky top-0 z-40 flex items-center justify-between px-6 h-16"
+      style={{
+        background: 'rgba(15,15,17,0.85)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderBottom: '1px solid var(--border-subtle)',
+      }}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-
-        {/* ── Logo ── */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div
-            className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#6C63FF] to-[#4ECDC4]
-                       flex items-center justify-center text-white font-bold text-sm
-                       group-hover:scale-105 transition-transform"
+      {/* Left — Page Title */}
+      <div>
+        {pageTitle && (
+          <h1
+            className="text-base font-semibold"
+            style={{ color: 'var(--text-primary)' }}
           >
-            M
-          </div>
-          <span className="font-semibold text-[#F5F5F7] text-base tracking-tight">
-            Mail<span className="text-[#6C63FF]">Personify</span>
-          </span>
-        </Link>
+            {pageTitle}
+          </h1>
+        )}
+      </div>
 
-        {/* ── Center Nav ── */}
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map(item => (
-            <button
-              key={item.id}
-              onClick={() => scrollTo(item.id)}
-              className="text-[#A0A0B0] hover:text-[#F5F5F7] text-sm font-medium
-                         transition-colors duration-200 cursor-pointer bg-transparent border-0 p-0"
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+      {/* Right — Actions */}
+      <div className="flex items-center gap-4">
+        {/* Credits Badge */}
+        <CreditsBadge refreshKey={creditsRefreshKey} onOpenPricing={onOpenPricing} />
 
-        {/* ── Right Side ── */}
+        {/* Notification Bell */}
+        <button
+          aria-label="Notifications"
+          className="relative flex items-center justify-center w-9 h-9 rounded-xl transition-all duration-200 hover:scale-105"
+          style={{
+            background: 'var(--bg-glass)',
+            border: '1px solid var(--border-subtle)',
+            color: 'var(--text-muted)',
+          }}
+        >
+          <Bell size={16} />
+          {/* Static indicator dot */}
+          <span
+            className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
+            style={{ background: 'var(--accent-primary)' }}
+          />
+        </button>
+
+        {/* Greeting + Avatar */}
         <div className="flex items-center gap-3">
-          {isLoaded && user ? (
-            <>
-              <div className="hidden sm:flex items-center gap-2">
-                {user.imageUrl ? (
-                  <img
-                    src={user.imageUrl}
-                    alt={user.firstName || 'User'}
-                    className="w-8 h-8 rounded-full border border-white/20 object-cover"
-                  />
-                ) : (
-                  <div
-                    className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6C63FF] to-[#4ECDC4]
-                               flex items-center justify-center text-white text-xs font-bold"
-                  >
-                    {(user.firstName || 'U')[0].toUpperCase()}
-                  </div>
-                )}
-                <span className="text-[#A0A0B0] text-sm hidden md:block">
-                  {user.firstName}
-                </span>
+          <span
+            className="text-sm hidden md:block"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {getGreeting()},{' '}
+            <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+              {firstName}
+            </span>{' '}
+            👋
+          </span>
+
+          {/* Avatar + Sign Out dropdown */}
+          <div className="relative group">
+            {user?.imageUrl ? (
+              <img
+                src={user.imageUrl}
+                alt={firstName}
+                className="w-9 h-9 rounded-full cursor-pointer ring-2 ring-transparent group-hover:ring-[var(--accent-primary)] transition-all duration-200"
+                style={{ objectFit: 'cover' }}
+              />
+            ) : (
+              <div
+                className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold cursor-pointer ring-2 ring-transparent group-hover:ring-[var(--accent-primary)] transition-all duration-200"
+                style={{
+                  background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
+                  color: '#fff',
+                }}
+              >
+                {firstName[0]?.toUpperCase()}
               </div>
+            )}
+
+            {/* Dropdown on hover */}
+            <div
+              className="absolute right-0 top-full mt-2 w-48 rounded-xl p-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0"
+              style={{
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-subtle)',
+                boxShadow: 'var(--shadow-card)',
+              }}
+            >
               <Link
-                href="/dashboard"
-                className="px-4 py-2 bg-[#6C63FF] hover:bg-[#5B52EE] text-white text-sm
-                           font-medium rounded-lg transition-all duration-200
-                           hover:shadow-lg hover:shadow-[#6C63FF]/25 hover:scale-[1.02]"
+                href="/dashboard/profile"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors duration-150"
+                style={{ color: 'var(--text-secondary)' }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = 'var(--bg-tertiary)'
+                  ;(e.currentTarget as HTMLElement).style.color = 'var(--text-primary)'
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = 'transparent'
+                  ;(e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'
+                }}
               >
-                Go to Dashboard →
+                Profile
               </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/sign-in"
-                className="px-4 py-2 text-[#A0A0B0] hover:text-white text-sm
-                           font-medium transition-all duration-200
-                           border border-white/10 rounded-lg hover:border-white/20
-                           hover:bg-white/5"
+              <button
+                onClick={() => signOut(() => router.push('/'))}
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-colors duration-150"
+                style={{ color: 'var(--danger)' }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = 'rgba(239,68,68,0.08)'
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = 'transparent'
+                }}
               >
-                Sign In
-              </Link>
-              <Link
-                href="/sign-up"
-                className="px-4 py-2 bg-[#6C63FF] hover:bg-[#5B52EE] text-white text-sm
-                           font-medium rounded-lg transition-all duration-200
-                           hover:shadow-lg hover:shadow-[#6C63FF]/25 hover:scale-[1.02]"
-              >
-                Start Free
-              </Link>
-            </>
-          )}
+                Sign Out
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-    </nav>
+    </header>
   )
 }

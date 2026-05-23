@@ -19,9 +19,9 @@ interface HistoryProps {
 }
 
 const TONE_STYLES: Record<string, { bg: string; color: string; label: string }> = {
-  friendly:     { bg: 'rgba(78,205,196,0.12)',  color: 'var(--accent-secondary)', label: 'Friendly' },
-  professional: { bg: 'rgba(108,99,255,0.12)',  color: 'var(--accent-primary)',   label: 'Professional' },
-  direct:       { bg: 'rgba(245,158,11,0.12)',  color: 'var(--warning)',          label: 'Direct' },
+  friendly:     { bg: 'rgba(255,255,255,0.06)',  color: 'var(--accent-secondary)', label: 'Friendly' },
+  professional: { bg: 'rgba(255,255,255,0.08)',  color: 'var(--text-primary)',   label: 'Professional' },
+  direct:       { bg: 'rgba(245,158,11,0.08)',  color: 'var(--warning)',          label: 'Direct' },
 }
 
 function relativeTime(dateStr: string): string {

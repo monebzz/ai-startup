@@ -227,7 +227,7 @@ function DashboardContent() {
       <header
         className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-8 h-16"
         style={{
-          background: 'rgba(17,17,24,0.85)',
+          background: 'rgba(15,15,17,0.85)',
           backdropFilter: 'blur(12px)',
           borderBottom: '1px solid var(--border-subtle)',
         }}

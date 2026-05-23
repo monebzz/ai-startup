@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { useUser } from '@clerk/nextjs'
 import { Globe, SlidersHorizontal, Send, Check, Zap, Star } from 'lucide-react'
-import LandingNavbar from '@/components/Navbar'
 
 /* ─── Typing animation hook ─── */
 function useTypingEffect(text: string, speed = 28, startDelay = 600) {
@@ -75,7 +74,7 @@ function LandingNavbar({ isLoggedIn, userImage, firstName }: { isLoggedIn: boole
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'rgba(10,10,15,0.92)' : 'rgba(10,10,15,0.6)',
+        background: scrolled ? 'rgba(5,5,5,0.92)' : 'rgba(5,5,5,0.6)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
@@ -125,7 +124,7 @@ function LandingNavbar({ isLoggedIn, userImage, firstName }: { isLoggedIn: boole
                 ) : (
                   <div
                     className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold"
-                    style={{ background: 'var(--accent-primary)', color: '#fff' }}
+                    style={{ background: 'var(--accent-primary)', color: '#050505' }}
                   >
                     {firstName?.[0]?.toUpperCase()}
                   </div>
@@ -137,7 +136,7 @@ function LandingNavbar({ isLoggedIn, userImage, firstName }: { isLoggedIn: boole
                 className="text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200 hover:scale-105"
                 style={{
                   background: 'var(--accent-primary)',
-                  color: '#fff',
+                  color: '#050505',
                   boxShadow: '0 0 20px var(--accent-glow)',
                 }}
               >
@@ -172,7 +171,7 @@ function LandingNavbar({ isLoggedIn, userImage, firstName }: { isLoggedIn: boole
                 className="text-sm font-semibold px-4 py-2 rounded-xl transition-all duration-200 hover:scale-105"
                 style={{
                   background: 'var(--accent-primary)',
-                  color: '#fff',
+                  color: '#050505',
                   boxShadow: '0 0 20px var(--accent-glow)',
                 }}
               >
@@ -259,7 +258,7 @@ function HeroMockup() {
               className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all"
               style={
                 i === 1
-                  ? { background: 'var(--accent-primary)', color: '#fff' }
+                  ? { background: 'var(--accent-primary)', color: '#050505' }
                   : { background: 'var(--bg-tertiary)', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' }
               }
             >
@@ -273,7 +272,7 @@ function HeroMockup() {
           className="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2"
           style={{
             background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-            color: '#fff',
+            color: '#050505',
           }}
         >
           <Zap size={14} />
@@ -423,7 +422,7 @@ export default function LandingPage() {
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold transition-all duration-200 hover:scale-[1.02]"
                 style={{
                   background: 'var(--accent-primary)',
-                  color: '#fff',
+                  color: '#050505',
                   boxShadow: '0 0 32px var(--accent-glow)',
                 }}
               >
@@ -448,11 +447,11 @@ export default function LandingPage() {
             {/* Social proof */}
             <div className="flex items-center gap-3 justify-center lg:justify-start">
               <div className="flex -space-x-2">
-                {['#6C63FF', '#4ECDC4', '#F59E0B', '#22C55E'].map((c, i) => (
+                {['#FFFFFF', '#E5E5E5', '#A3A3A3', '#525252'].map((c, i) => (
                   <div
                     key={i}
                     className="w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-bold"
-                    style={{ background: c, borderColor: 'var(--bg-primary)', color: '#fff' }}
+                    style={{ background: c, borderColor: 'var(--bg-primary)', color: i < 2 ? '#050505' : '#FFFFFF' }}
                   >
                     {String.fromCharCode(65 + i)}
                   </div>
@@ -654,7 +653,7 @@ export default function LandingPage() {
               <Link
                 href="/dashboard?buy=pro"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200 hover:scale-[1.02]"
-                style={{ background: 'var(--accent-primary)', color: '#fff', boxShadow: '0 0 24px var(--accent-glow)' }}
+                style={{ background: 'var(--accent-primary)', color: '#050505', boxShadow: '0 0 24px var(--accent-glow)' }}
               >
                 Buy More Credits
               </Link>
@@ -739,7 +738,7 @@ export default function LandingPage() {
                       plan.highlighted
                         ? {
                             background: 'var(--accent-primary)',
-                            color: '#fff',
+                            color: '#050505',
                             boxShadow: '0 0 20px var(--accent-glow)',
                           }
                         : {

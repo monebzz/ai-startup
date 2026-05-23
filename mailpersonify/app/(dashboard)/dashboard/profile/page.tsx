@@ -57,7 +57,7 @@ function StatCard({
       <div
         className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
         style={{
-          background: color ? `${color}18` : 'rgba(108,99,255,0.12)',
+          background: color ? `${color}18` : 'rgba(255,255,255,0.06)',
           color: color || 'var(--accent-primary)',
         }}
       >
@@ -146,7 +146,7 @@ export default function ProfilePage() {
       <header
         className="sticky top-0 z-40 flex items-center justify-between px-6 sm:px-8 h-16 -mx-4 sm:-mx-8 mb-8"
         style={{
-          background: 'rgba(17,17,24,0.85)',
+          background: 'rgba(15,15,17,0.85)',
           backdropFilter: 'blur(12px)',
           borderBottom: '1px solid var(--border-subtle)',
         }}
@@ -156,7 +156,7 @@ export default function ProfilePage() {
         </h1>
       </header>
 
-      <div className="max-w-3xl space-y-8">
+      <div className="max-w-3xl mx-auto space-y-8">
         {/* ── Section 1: Account Info ── */}
         <section
           className="p-6 rounded-2xl"
@@ -188,7 +188,7 @@ export default function ProfilePage() {
                   className="w-20 h-20 rounded-2xl flex items-center justify-center text-2xl font-bold"
                   style={{
                     background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-                    color: '#fff',
+                    color: '#050505',
                     border: '2px solid var(--accent-primary)',
                     boxShadow: '0 0 20px var(--accent-glow)',
                   }}
@@ -309,9 +309,9 @@ export default function ProfilePage() {
               href="/dashboard/buy-credits"
               className="flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-xl transition-all duration-200"
               style={{
-                background: 'rgba(108,99,255,0.1)',
+                background: 'rgba(255,255,255,0.06)',
                 color: 'var(--accent-primary)',
-                border: '1px solid rgba(108,99,255,0.2)',
+                border: '1px solid rgba(255,255,255,0.12)',
               }}
             >
               <CreditCard size={14} />
@@ -338,7 +338,7 @@ export default function ProfilePage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-105"
                 style={{
                   background: 'var(--accent-primary)',
-                  color: '#fff',
+                  color: '#050505',
                   boxShadow: '0 0 20px var(--accent-glow)',
                 }}
               >
@@ -377,7 +377,7 @@ export default function ProfilePage() {
                       <td className="py-3">
                         <span
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
-                          style={{ background: 'rgba(108,99,255,0.1)', color: 'var(--accent-primary)' }}
+                          style={{ background: 'rgba(255,255,255,0.08)', color: 'var(--accent-primary)' }}
                         >
                           <Zap size={10} />
                           +{tx.credits_added}

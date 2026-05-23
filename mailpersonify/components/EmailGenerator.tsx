@@ -20,9 +20,9 @@ const TONES = ['friendly', 'professional', 'direct'] as const
 type Tone = (typeof TONES)[number]
 
 const TONE_LABELS: Record<Tone, string> = {
-  friendly: '😊 Friendly',
-  professional: '💼 Professional',
-  direct: '⚡ Direct',
+  friendly: 'Friendly',
+  professional: 'Professional',
+  direct: 'Direct',
 }
 
 function isValidUrl(value: string): boolean {
@@ -89,7 +89,7 @@ export default function EmailGenerator({ onCreditsChange, onOpenPricing }: Email
 
       setResult(data)
       onCreditsChange()
-      toast.success('Email generated! ✨')
+      toast.success('Email generated!')
     } catch {
       setError('Network error. Please check your connection and try again.')
       toast.error('Network error. Please try again.')
@@ -279,14 +279,14 @@ export default function EmailGenerator({ onCreditsChange, onOpenPricing }: Email
                 style={
                   tone === t
                     ? {
-                        background: 'var(--accent-primary)',
-                        color: '#fff',
-                        boxShadow: '0 2px 8px var(--accent-glow)',
-                      }
+                      background: 'var(--accent-primary)',
+                      color: '#050505',
+                      boxShadow: '0 2px 8px var(--accent-glow)',
+                    }
                     : {
-                        background: 'transparent',
-                        color: 'var(--text-muted)',
-                      }
+                      background: 'transparent',
+                      color: 'var(--text-muted)',
+                    }
                 }
                 onMouseEnter={e => {
                   if (tone !== t) (e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'
@@ -326,14 +326,14 @@ export default function EmailGenerator({ onCreditsChange, onOpenPricing }: Email
             background: canSubmit
               ? 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))'
               : 'var(--bg-tertiary)',
-            color: canSubmit ? '#fff' : 'var(--text-muted)',
+            color: canSubmit ? '#050505' : 'var(--text-muted)',
             cursor: canSubmit ? 'pointer' : 'not-allowed',
             boxShadow: canSubmit ? '0 0 24px var(--accent-glow)' : 'none',
           }}
           onMouseEnter={e => {
             if (canSubmit) {
               (e.currentTarget as HTMLElement).style.transform = 'scale(1.01)'
-              ;(e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px var(--accent-glow)'
+                ; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 40px var(--accent-glow)'
             }
           }}
           onMouseLeave={e => {

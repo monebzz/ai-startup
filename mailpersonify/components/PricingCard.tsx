@@ -29,20 +29,20 @@ export default function PricingCard({
       style={
         highlighted
           ? {
-              background: 'linear-gradient(145deg, rgba(108,99,255,0.15), rgba(78,205,196,0.08))',
-              border: '1px solid var(--border-accent)',
-              boxShadow: '0 0 40px rgba(108,99,255,0.2)',
-            }
+            background: 'linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))',
+            border: '1px solid var(--border-accent)',
+            boxShadow: '0 0 40px rgba(255,255,255,0.08)',
+          }
           : {
-              background: 'var(--bg-glass)',
-              backdropFilter: 'blur(12px)',
-              border: '1px solid var(--border-subtle)',
-            }
+            background: 'var(--bg-glass)',
+            backdropFilter: 'blur(12px)',
+            border: '1px solid var(--border-subtle)',
+          }
       }
       onMouseEnter={e => {
         const el = e.currentTarget as HTMLElement
         el.style.transform = 'scale(1.02)'
-        if (!highlighted) el.style.boxShadow = '0 8px 32px rgba(108,99,255,0.12)'
+        if (!highlighted) el.style.boxShadow = '0 8px 32px rgba(255,255,255,0.04)'
       }}
       onMouseLeave={e => {
         const el = e.currentTarget as HTMLElement
@@ -57,11 +57,11 @@ export default function PricingCard({
             className="text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap"
             style={{
               background: 'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              color: '#fff',
+              color: '#050505',
               boxShadow: '0 0 16px var(--accent-glow)',
             }}
           >
-            ✨ MOST POPULAR
+            MOST POPULAR
           </span>
         </div>
       )}
@@ -113,15 +113,15 @@ export default function PricingCard({
           style={
             highlighted
               ? {
-                  background: 'var(--accent-primary)',
-                  color: '#fff',
-                  boxShadow: '0 0 20px var(--accent-glow)',
-                }
+                background: 'var(--accent-primary)',
+                color: '#050505',
+                boxShadow: '0 0 20px var(--accent-glow)',
+              }
               : {
-                  background: 'var(--bg-tertiary)',
-                  color: 'var(--text-primary)',
-                  border: '1px solid var(--border-subtle)',
-                }
+                background: 'var(--bg-tertiary)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-subtle)',
+              }
           }
           onMouseEnter={e => {
             if (!loading) {
